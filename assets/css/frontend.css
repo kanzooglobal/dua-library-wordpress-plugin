@@ -1,0 +1,853 @@
+/**
+ * Dua Library — Frontend Stylesheet
+ *
+ * Designed to match the Shariah Board of America cream/brown Islamic theme.
+ * Primary brand color is exposed as --dl-primary so themes/users can retune.
+ *
+ * @package KanzooGlobal\DuaLibrary
+ * @version 1.0.2
+ */
+
+/* =========================================================================
+   1. Theme tokens
+   ========================================================================= */
+:root {
+	--dl-primary:        #4a3c2f;
+	--dl-primary-dark:   #3a2f25;
+	--dl-text:           #3b2a1f;
+	--dl-text-muted:     #4a3c2f;
+	--dl-bg-soft:        rgba(255, 250, 243, 0.82);
+	--dl-bg-item:        rgba(255, 255, 255, 0.58);
+	--dl-bg-input:       rgba(255, 255, 255, 0.65);
+	--dl-border:         rgba(74, 60, 47, 0.22);
+	--dl-border-soft:    rgba(74, 60, 47, 0.18);
+	--dl-border-input:   rgba(74, 60, 47, 0.28);
+	--dl-shadow:         0 8px 24px rgba(74, 60, 47, 0.08);
+	--dl-shadow-hover:   0 6px 16px rgba(74, 60, 47, 0.10);
+	--dl-radius:         10px;
+	--dl-radius-sm:      8px;
+	--dl-radius-xs:      7px;
+}
+
+/* =========================================================================
+   2. Page wrappers & containers
+   ========================================================================= */
+.dua-archive-page,
+.dua-single-page {
+	color: var(--dl-text);
+	padding: 40px 20px 60px;
+	box-sizing: border-box;
+}
+
+.dua-container {
+	max-width: 1080px;
+	margin: 0 auto;
+	background: var(--dl-bg-soft);
+	border: 1px solid var(--dl-border);
+	border-radius: var(--dl-radius);
+	box-shadow: var(--dl-shadow);
+	padding: 40px 44px;
+	box-sizing: border-box;
+}
+
+.dua-container--narrow {
+	max-width: 880px;
+}
+
+/* =========================================================================
+   3. Archive header
+   ========================================================================= */
+.dua-archive-page__header {
+	margin: 0 0 28px;
+	text-align: center;
+}
+
+.dua-archive-page__title {
+	font-size: clamp(30px, 3vw, 42px);
+	line-height: 1.2;
+	font-weight: 700;
+	color: var(--dl-primary);
+	margin: 0 0 10px;
+	letter-spacing: -0.01em;
+}
+
+.dua-archive-page__desc {
+	font-size: 17px;
+	line-height: 1.65;
+	color: var(--dl-text-muted);
+	margin: 0 auto;
+	max-width: 720px;
+}
+
+/* =========================================================================
+   4. Archive controls (search + category filter)
+   ========================================================================= */
+.dua-archive {
+	position: relative;
+}
+
+.dua-archive__controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.dua-archive__search {
+	flex: 1 1 280px;
+	min-width: 240px;
+}
+
+.dua-archive__filter {
+	flex: 0 1 240px;
+	min-width: 200px;
+}
+
+.dua-search,
+.dua-filter,
+.dua-standalone-search input,
+.dua-standalone-filter select {
+	width: 100%;
+	background: var(--dl-bg-input);
+	border: 1px solid var(--dl-border-input);
+	border-radius: var(--dl-radius-sm);
+	padding: 14px 16px;
+	font-size: 16px;
+	line-height: 1.4;
+	color: var(--dl-text);
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+	-webkit-appearance: none;
+	appearance: none;
+	font-family: inherit;
+}
+
+.dua-search::placeholder,
+.dua-standalone-search input::placeholder {
+	color: var(--dl-text-muted);
+	opacity: 0.7;
+}
+
+.dua-search:focus,
+.dua-filter:focus,
+.dua-standalone-search input:focus,
+.dua-standalone-filter select:focus {
+	outline: none;
+	border-color: var(--dl-primary);
+	box-shadow: 0 0 0 3px rgba(74, 60, 47, 0.15);
+	background: rgba(255, 255, 255, 0.85);
+}
+
+/* Native select caret in primary color */
+.dua-filter,
+.dua-standalone-filter select {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%234a3c2f' d='M6 8L0 0h12z'/></svg>");
+	background-repeat: no-repeat;
+	background-position: right 16px center;
+	background-size: 11px 7px;
+	padding-right: 40px;
+}
+
+/* Pill-style category filter (Elementor widget option) */
+.dua-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 24px;
+}
+
+.dua-pills__btn {
+	background: var(--dl-bg-input);
+	border: 1px solid var(--dl-border-input);
+	color: var(--dl-text);
+	padding: 8px 16px;
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	font-family: inherit;
+}
+
+.dua-pills__btn:hover {
+	border-color: var(--dl-primary);
+	color: var(--dl-primary);
+}
+
+.dua-pills__btn.is-active {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+}
+
+/* =========================================================================
+   5. Dua list (AJAX-rendered)
+   ========================================================================= */
+.dua-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.dua-list__item {
+	margin: 0;
+	padding: 0;
+}
+
+.dua-list__link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 18px;
+	background: var(--dl-bg-item);
+	border: 1px solid var(--dl-border-soft);
+	border-radius: var(--dl-radius-sm);
+	color: var(--dl-text);
+	text-decoration: none;
+	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Paper icon before each Dua title. */
+.dua-list__link::before {
+	content: "";
+	display: block;
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a3c2f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='13' y2='17'/%3E%3C/svg%3E");
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.dua-list__link:hover::before,
+.dua-list__link:focus::before {
+	transform: translateY(-1px);
+}
+
+.dua-list__link:hover,
+.dua-list__link:focus {
+	border-color: var(--dl-primary);
+	color: var(--dl-primary);
+	background: rgba(255, 255, 255, 0.78);
+	transform: translateY(-1px);
+	box-shadow: var(--dl-shadow-hover);
+	outline: none;
+}
+
+.dua-list__title {
+	flex: 1;
+	font-size: 17px;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.dua-list__meta {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--dl-primary);
+	background: rgba(74, 60, 47, 0.08);
+	padding: 4px 10px;
+	border-radius: 999px;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.dua-list__arrow {
+	color: var(--dl-primary);
+	font-size: 18px;
+	line-height: 1;
+	opacity: 0;
+	transform: translateX(-4px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+	flex-shrink: 0;
+}
+
+.dua-list__link:hover .dua-list__arrow,
+.dua-list__link:focus .dua-list__arrow {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+/* =========================================================================
+   6. Empty + loading states
+   ========================================================================= */
+.dua-empty {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--dl-text-muted);
+	font-size: 16px;
+	background: var(--dl-bg-item);
+	border: 1px dashed var(--dl-border);
+	border-radius: var(--dl-radius-sm);
+}
+
+.dua-archive.is-loading .dua-archive__results {
+	position: relative;
+	min-height: 120px;
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.dua-archive.is-loading .dua-archive__results::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 32px;
+	height: 32px;
+	margin: -16px 0 0 -16px;
+	border-radius: 50%;
+	border: 3px solid rgba(74, 60, 47, 0.2);
+	border-top-color: var(--dl-primary);
+	animation: dua-spin 0.7s linear infinite;
+}
+
+@keyframes dua-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* =========================================================================
+   7. Pagination
+   ========================================================================= */
+.dua-archive__pagination {
+	margin-top: 28px;
+}
+
+.dua-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+}
+
+.dua-pagination__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	height: 38px;
+	padding: 0 12px;
+	background: var(--dl-bg-input);
+	border: 1px solid var(--dl-border-input);
+	border-radius: var(--dl-radius-xs);
+	color: var(--dl-primary);
+	text-decoration: none;
+	font-size: 15px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.dua-pagination__link:hover,
+.dua-pagination__link:focus {
+	border-color: var(--dl-primary);
+	background: rgba(74, 60, 47, 0.08);
+	color: var(--dl-primary-dark);
+	outline: none;
+}
+
+.dua-pagination__link.is-current {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+	cursor: default;
+}
+
+.dua-pagination__ellipsis {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 38px;
+	color: var(--dl-text-muted);
+	font-size: 16px;
+}
+
+/* =========================================================================
+   8. Single Dua page
+   ========================================================================= */
+.dua-single__header {
+	margin-bottom: 24px;
+}
+
+.dua-single__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 18px;
+	color: var(--dl-primary);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	transition: color 0.2s ease;
+}
+
+.dua-single__back:hover,
+.dua-single__back:focus {
+	color: var(--dl-primary-dark);
+	text-decoration: underline;
+	outline: none;
+}
+
+.dua-single-title {
+	font-size: clamp(24px, 2vw, 32px);
+	line-height: 1.25;
+	font-weight: 700;
+	color: var(--dl-text);
+	margin: 0 0 24px;
+	letter-spacing: -0.005em;
+}
+
+.dua-single__terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.dua-single__term {
+	display: inline-block;
+	padding: 5px 12px;
+	background: rgba(74, 60, 47, 0.08);
+	border: 1px solid var(--dl-border-soft);
+	border-radius: 999px;
+	color: var(--dl-primary);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	letter-spacing: 0.02em;
+	transition: all 0.2s ease;
+}
+
+.dua-single__term:hover,
+.dua-single__term:focus {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+	outline: none;
+}
+
+/* =========================================================================
+   9. Action bar (copy, print, share)
+   ========================================================================= */
+.dua-single__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 0;
+	margin: 8px 0 24px;
+	border-top: 1px solid var(--dl-border-soft);
+	border-bottom: 1px solid var(--dl-border-soft);
+}
+
+.dua-copy-link,
+.dua-print-btn,
+.dua-share__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 14px;
+	background: rgba(74, 60, 47, 0.08);
+	border: 1px solid rgba(74, 60, 47, 0.25);
+	border-radius: var(--dl-radius-xs);
+	color: var(--dl-primary);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	font-family: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.dua-copy-link:hover,
+.dua-print-btn:hover,
+.dua-share__btn:hover,
+.dua-copy-link:focus,
+.dua-print-btn:focus,
+.dua-share__btn:focus {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+	outline: none;
+	transform: translateY(-1px);
+}
+
+.dua-copy-link.is-copied {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+}
+
+.dua-copy-link__icon,
+.dua-print-btn__icon,
+.dua-share__icon {
+	flex-shrink: 0;
+}
+
+.dua-share {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-left: auto;
+}
+
+/* =========================================================================
+   10. Single content typography
+   ========================================================================= */
+.dua-single-content {
+	font-size: 16px;
+	line-height: 1.8;
+	color: var(--dl-text);
+	margin: 8px 0 32px;
+}
+
+.dua-single-content > * + * {
+	margin-top: 16px;
+}
+
+.dua-single-content h2,
+.dua-single-content h3,
+.dua-single-content h4 {
+	color: var(--dl-primary);
+	font-weight: 700;
+	line-height: 1.3;
+	margin-top: 28px;
+	margin-bottom: 8px;
+}
+
+.dua-single-content h2 { font-size: 24px; }
+.dua-single-content h3 { font-size: 20px; }
+.dua-single-content h4 { font-size: 18px; }
+
+.dua-single-content p {
+	margin: 0 0 14px;
+}
+
+.dua-single-content a {
+	color: var(--dl-primary);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.dua-single-content a:hover {
+	color: var(--dl-primary-dark);
+}
+
+.dua-single-content blockquote {
+	margin: 20px 0;
+	padding: 14px 22px;
+	border-left: 4px solid var(--dl-primary);
+	background: rgba(74, 60, 47, 0.06);
+	border-radius: 0 var(--dl-radius-sm) var(--dl-radius-sm) 0;
+	color: var(--dl-text);
+	font-style: italic;
+}
+
+.dua-single-content ul,
+.dua-single-content ol {
+	padding-left: 24px;
+	margin: 12px 0 18px;
+}
+
+.dua-single-content li {
+	margin-bottom: 8px;
+}
+
+/* Arabic / RTL typography — applies to:
+ *   - elements explicitly tagged: .arabic, [dir="rtl"], :lang(ar)
+ *   - elements auto-tagged by JS: .dua-arabic-text
+ * The :has() selectors are a progressive enhancement; older browsers ignore them.
+ */
+.dua-arabic-text,
+.dua-single-content :lang(ar),
+.dua-single-content .arabic,
+.dua-single-content [dir="rtl"],
+.dua-library-content :lang(ar),
+.dua-library-content .arabic,
+.dua-library-content [dir="rtl"] {
+	font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", "Lateef", serif;
+	font-size: 22px;
+	line-height: 2.05;
+	direction: rtl;
+	text-align: right;
+	color: #2f2118;
+	letter-spacing: 0;
+	font-weight: 400;
+}
+
+.dua-single-content [dir="rtl"],
+.dua-library-content [dir="rtl"] {
+	unicode-bidi: isolate;
+}
+
+/* Don't shrink Arabic just because it's inside a heading-tone wrapper */
+.dua-single-content h2.dua-arabic-text,
+.dua-single-content h3.dua-arabic-text,
+.dua-library-content h2.dua-arabic-text,
+.dua-library-content h3.dua-arabic-text {
+	font-size: 28px;
+	color: var(--dl-text);
+}
+
+/* =========================================================================
+   11. Prev / Next navigation (simplified — labels only, no post titles)
+   ========================================================================= */
+.dua-library-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin: 32px 0 8px;
+}
+
+.dua-library-nav a,
+.dua-library-nav .is-disabled {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(74, 60, 47, 0.08);
+	border: 1px solid rgba(74, 60, 47, 0.25);
+	color: var(--dl-primary);
+	border-radius: var(--dl-radius-sm);
+	padding: 11px 18px;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.dua-library-nav a:hover,
+.dua-library-nav a:focus {
+	background: var(--dl-primary);
+	border-color: var(--dl-primary);
+	color: #fff;
+	outline: none;
+	transform: translateY(-1px);
+}
+
+.dua-library-nav .is-disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* When only one of prev/next is present, push it to the correct side */
+.dua-library-nav .dua-nav-prev { margin-right: auto; }
+.dua-library-nav .dua-nav-next { margin-left: auto; }
+
+/* =========================================================================
+   12. Related Duas
+   ========================================================================= */
+.dua-related {
+	margin-top: 32px;
+	padding-top: 28px;
+	border-top: 1px solid var(--dl-border-soft);
+}
+
+.dua-related__heading {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--dl-primary);
+	margin: 0 0 16px;
+	letter-spacing: -0.01em;
+}
+
+.dua-related__grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.dua-related__item {
+	margin: 0;
+}
+
+.dua-related__item a {
+	display: block;
+	padding: 14px 16px;
+	background: var(--dl-bg-item);
+	border: 1px solid var(--dl-border-soft);
+	border-radius: var(--dl-radius-sm);
+	color: var(--dl-text);
+	text-decoration: none;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.45;
+	transition: all 0.2s ease;
+}
+
+.dua-related__item a:hover,
+.dua-related__item a:focus {
+	border-color: var(--dl-primary);
+	color: var(--dl-primary);
+	background: rgba(255, 255, 255, 0.78);
+	transform: translateY(-1px);
+	box-shadow: var(--dl-shadow-hover);
+	outline: none;
+}
+
+/* =========================================================================
+   13. Standalone widgets (Elementor: Search, Category Filter)
+   ========================================================================= */
+.dua-standalone-search,
+.dua-standalone-filter {
+	margin-bottom: 16px;
+}
+
+/* =========================================================================
+   14. Editor preview placeholders
+   ========================================================================= */
+.dua-placeholder {
+	padding: 20px;
+	background: rgba(74, 60, 47, 0.06);
+	border: 1px dashed var(--dl-border);
+	border-radius: var(--dl-radius-sm);
+	color: var(--dl-text-muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+/* =========================================================================
+   15. Responsive — mobile breakpoint
+   ========================================================================= */
+@media (max-width: 640px) {
+	.dua-archive-page,
+	.dua-single-page {
+		padding: 24px 12px 40px;
+	}
+
+	.dua-container {
+		padding: 24px 18px;
+		border-radius: var(--dl-radius-sm);
+	}
+
+	.dua-archive-page__header {
+		margin-bottom: 22px;
+	}
+
+	.dua-archive__controls {
+		flex-direction: column;
+	}
+
+	.dua-archive__search,
+	.dua-archive__filter {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.dua-list__link {
+		padding: 14px 14px;
+		gap: 10px;
+	}
+
+	.dua-list__link::before {
+		width: 16px;
+		height: 16px;
+	}
+
+	.dua-list__title {
+		font-size: 16px;
+	}
+
+	.dua-list__meta {
+		display: none;
+	}
+
+	.dua-list__arrow {
+		opacity: 1;
+		transform: none;
+	}
+
+	.dua-single__actions {
+		gap: 8px;
+	}
+
+	.dua-share {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.dua-copy-link,
+	.dua-print-btn,
+	.dua-share__btn {
+		padding: 8px 12px;
+		font-size: 14px;
+	}
+
+	.dua-single-content {
+		font-size: 15px;
+	}
+
+	.dua-arabic-text,
+	.dua-single-content :lang(ar),
+	.dua-single-content .arabic,
+	.dua-single-content [dir="rtl"],
+	.dua-library-content :lang(ar),
+	.dua-library-content .arabic,
+	.dua-library-content [dir="rtl"] {
+		font-size: 19px;
+		line-height: 1.95;
+	}
+
+	.dua-library-nav {
+		gap: 8px;
+	}
+
+	.dua-library-nav a,
+	.dua-library-nav .is-disabled {
+		padding: 10px 14px;
+		font-size: 14px;
+	}
+
+	.dua-related__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.dua-pagination__link {
+		min-width: 34px;
+		height: 34px;
+		font-size: 14px;
+	}
+}
+
+/* =========================================================================
+   16. Print stylesheet — keep just the Dua content
+   ========================================================================= */
+@media print {
+	.dua-single__back,
+	.dua-library-nav,
+	.dua-archive__controls,
+	.dua-archive__pagination {
+		display: none !important;
+	}
+
+	.dua-container,
+	.dua-container--narrow {
+		background: #fff;
+		border: none;
+		box-shadow: none;
+		padding: 0;
+		max-width: none;
+	}
+
+	.dua-single-title,
+	.dua-single-content,
+	.dua-archive-page__title {
+		color: #000;
+	}
+}

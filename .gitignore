@@ -1,0 +1,19 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Dependencies & build output
+node_modules/
+vendor/
+*.log
+
+# Release artifacts
+*.zip
+
+# Local environment
+.env
+.env.*
